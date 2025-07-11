@@ -406,13 +406,17 @@ export function EnhancedEMICalculator({
                   <CardContent className="p-6">
                     <div className="space-y-4 max-h-96 overflow-y-auto">
                       {smartTips.slice(0, 3).map((tip, index) => (
-                        <div key={index} className={`relative rounded-lg p-4 ${
-                          tip.type === 'urgent' ? 'bg-red-50 border-l-4 border-red-500 dark:bg-red-900/20' :
-                          tip.type === 'warning' ? 'bg-orange-50 border-l-4 border-orange-500 dark:bg-orange-900/20' :
-                          tip.type === 'success' ? 'bg-green-50 border-l-4 border-green-500 dark:bg-green-900/20' :
-                          'bg-blue-50 border-l-4 border-blue-500 dark:bg-blue-900/20'
-                        }`}>
-                          <div className="flex items-start gap-3">
+                        <div
+                          key={index}
+                          className={`relative rounded-lg p-4 ${
+                            tip.type === 'urgent' ? 'bg-red-50 border-l-4 border-red-500 dark:bg-red-900/20' :
+                            tip.type === 'warning' ? 'bg-orange-50 border-l-4 border-orange-500 dark:bg-orange-900/20' :
+                            tip.type === 'success' ? 'bg-green-50 border-l-4 border-green-500 dark:bg-green-900/20' :
+                            'bg-blue-50 border-l-4 border-blue-500 dark:bg-blue-900/20'
+                          }`}
+                          style={{ minWidth: 0 }}
+                        >
+                          <div className="flex flex-col gap-2 sm:flex-row sm:gap-3 items-start">
                             {/* Priority Badge */}
                             {tip.priority && (
                               <div className={`px-2 py-1 rounded-full text-xs font-medium ${
@@ -423,7 +427,6 @@ export function EnhancedEMICalculator({
                                 {tip.priority.toUpperCase()}
                               </div>
                             )}
-                            
                             <div className={`p-2 rounded-full flex-shrink-0 ${
                               tip.type === 'urgent' ? 'bg-red-100 text-red-600 dark:bg-red-800/30 dark:text-red-400' :
                               tip.type === 'warning' ? 'bg-orange-100 text-orange-600 dark:bg-orange-800/30 dark:text-orange-400' :
@@ -435,8 +438,7 @@ export function EnhancedEMICalculator({
                                tip.type === 'success' ? <TrendingUp className="h-4 w-4" /> :
                                <Lightbulb className="h-4 w-4" />}
                             </div>
-                            
-                            <div className="flex-1">
+                            <div className="flex-1 min-w-0">
                               <h5 className={`font-semibold text-sm ${
                                 tip.type === 'urgent' ? 'text-red-800 dark:text-red-200' :
                                 tip.type === 'warning' ? 'text-orange-800 dark:text-orange-200' :
@@ -445,11 +447,11 @@ export function EnhancedEMICalculator({
                               }`}>
                                 {tip.title}
                               </h5>
-                              <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">
+                              <p className="text-xs text-gray-600 dark:text-gray-400 mt-1 break-words">
                                 {tip.description}
                               </p>
                               {tip.action && (
-                                <div className="mt-2 p-2 bg-white/50 dark:bg-gray-800/50 rounded text-xs">
+                                <div className="mt-2 p-2 bg-white/50 dark:bg-gray-800/50 rounded text-xs break-words">
                                   <span className="font-medium">💡 Action:</span> {tip.action}
                                 </div>
                               )}

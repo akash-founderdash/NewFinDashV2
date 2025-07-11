@@ -4,13 +4,13 @@ import { Badge } from '@ui/components/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@ui/components/card';
 import { Progress } from '@ui/components/progress';
 import {
-    BarChart3,
-    Clock,
-    DollarSign,
-    Lightbulb,
-    PieChart as PieChartIcon,
-    TrendingDown,
-    TrendingUp
+  BarChart3,
+  Clock,
+  DollarSign,
+  Lightbulb,
+  PieChart as PieChartIcon,
+  TrendingDown,
+  TrendingUp
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Bar, BarChart, CartesianGrid, Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
@@ -283,7 +283,7 @@ export function EnhancedEMIResults({ result, loanAmount, smartTips }: EnhancedEM
                       tip.type === 'success' ? 'bg-green-50 border-l-4 border-green-500 dark:bg-green-900/20' :
                       'bg-blue-50 border-l-4 border-blue-500 dark:bg-blue-900/20'
                     }`}>
-                      <div className="flex items-start gap-4">
+                      <div className="flex flex-col lg:flex-row items-start gap-4">
                         {/* Priority Badge */}
                         {tip.priority && (
                           <div className={`px-2 py-1 rounded-full text-xs font-medium ${
