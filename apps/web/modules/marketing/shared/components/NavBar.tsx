@@ -4,9 +4,9 @@ import { LocaleLink } from "@i18n/routing";
 import { ColorModeToggle } from "@shared/components/ColorModeToggle";
 import { Button } from "@ui/components/button";
 import {
-	Sheet,
-	SheetContent,
-	SheetTrigger
+    Sheet,
+    SheetContent,
+    SheetTrigger
 } from "@ui/components/sheet";
 import { Calculator, LogIn, LogOut, Menu, Sparkles, User } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -46,7 +46,7 @@ export function NavBar() {
 					</div>
 					<div className="hidden sm:block">
 						<h1 className="text-xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-							FinDash
+							FinHatch
 						</h1>
 						<p className="text-xs text-gray-600 dark:text-gray-400">
 							Smart Money Decisions
@@ -106,7 +106,7 @@ export function NavBar() {
 						   <div className="p-6 flex flex-col gap-6 h-full">
 							   <div className="flex items-center gap-3 mb-4">
 								   <Calculator className="w-6 h-6 text-purple-500" />
-								   <span className="text-lg font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">FinDash</span>
+								   <span className="text-lg font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">FinHatch</span>
 							   </div>
 							   <nav className="flex flex-col gap-4">
 								   <LocaleLink href="/" onClick={() => setDrawerOpen(false)} className="text-gray-700 dark:text-gray-200 hover:text-purple-600 text-base font-medium">Tools</LocaleLink>

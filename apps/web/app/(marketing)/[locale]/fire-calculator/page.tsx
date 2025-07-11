@@ -130,11 +130,11 @@ export default async function FireCalculatorPage({ params }: FireCalculatorPageP
     url: `${process.env.NEXT_PUBLIC_APP_URL}/${locale}/fire-calculator`,
     author: {
       '@type': 'Organization',
-      name: 'FinDash',
+      name: 'FinHatch',
     },
     publisher: {
       '@type': 'Organization',
-      name: 'FinDash',
+      name: 'FinHatch',
     },
     inLanguage: locale,
     isAccessibleForFree: true,

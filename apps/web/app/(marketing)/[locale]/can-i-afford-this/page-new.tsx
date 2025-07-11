@@ -20,9 +20,9 @@ export async function generateMetadata({ params }: AffordabilityPageProps): Prom
     title: 'Can I Afford This? - Affordability Calculator',
     description: 'Calculate if you can afford a purchase based on your income, expenses, and savings. Make informed financial decisions with our affordability calculator.',
     keywords: 'affordability calculator, can i afford this, budget calculator, purchase decision, financial planning, expense analysis, income vs expenses, buying power, financial health, spending decision',
-    authors: [{ name: 'FinDash' }],
-    creator: 'FinDash',
-    publisher: 'FinDash',
+    authors: [{ name: 'FinHatch' }],
+    creator: 'FinHatch',
+    publisher: 'FinHatch',
     formatDetection: {
       email: false,
       address: false,
@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: AffordabilityPageProps): Prom
       type: 'website',
       locale: locale,
       url: `${process.env.NEXT_PUBLIC_APP_URL}/${locale}/can-i-afford-this`,
-      siteName: 'FinDash',
+      siteName: 'FinHatch',
       images: [
         {
           url: `${process.env.NEXT_PUBLIC_APP_URL}/og-affordability.jpg`,
@@ -119,11 +119,11 @@ export default async function AffordabilityPage({ params }: AffordabilityPagePro
 		url: `${process.env.NEXT_PUBLIC_APP_URL}/${locale}/can-i-afford-this`,
 		author: {
 			'@type': 'Organization',
-			name: 'FinDash',
+			name: 'FinHatch',
 		},
 		publisher: {
 			'@type': 'Organization',
-			name: 'FinDash',
+			name: 'FinHatch',
 		},
 		inLanguage: locale,
 		isAccessibleForFree: true,

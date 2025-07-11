@@ -3,8 +3,8 @@ import { getTranslations } from 'next-intl/server';
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: 'Offline - FinDash',
-    description: 'You are currently offline. FinDash will work when you are back online.',
+    title: 'Offline - FinHatch',
+    description: 'You are currently offline. FinHatch will work when you are back online.',
     robots: {
       index: false,
       follow: false,

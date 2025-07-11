@@ -3,7 +3,6 @@ import {
 	db,
 	getPurchasesByUserId,
 } from "@repo/database";
-import { getUserByEmail } from "@repo/database";
 import type { Locale } from "@repo/i18n";
 import { logger } from "@repo/logs";
 import { sendEmail } from "@repo/mail";
@@ -71,7 +70,7 @@ export const auth = betterAuth({
 				if (userId) {
 					const purchases = await getPurchasesByUserId(userId!);
 					const subscriptions = purchases.filter(
-						(purchase) =>
+						(purchase:any) =>
 							purchase.type === "SUBSCRIPTION" &&
 							purchase.subscriptionId !== null,
 					);

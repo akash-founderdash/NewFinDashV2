@@ -23,9 +23,9 @@ export async function generateMetadata({ params }: BudgetAnalyzerPageProps): Pro
     title: 'Budget Analyzer - Personal Finance Management Tool',
     description: 'Analyze your budget, track expenses, and get personalized financial insights. Manage your money effectively with our comprehensive budget analyzer.',
     keywords: 'budget analyzer, expense tracker, financial planning, budget management, personal finance, money management, spending analysis, financial insights, budget tracking, expense categorization',
-    authors: [{ name: 'FinDash' }],
-    creator: 'FinDash',
-    publisher: 'FinDash',
+    authors: [{ name: 'FinHatch' }],
+    creator: 'FinHatch',
+    publisher: 'FinHatch',
     formatDetection: {
       email: false,
       address: false,
@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: BudgetAnalyzerPageProps): Pro
       type: 'website',
       locale: locale,
       url: `${process.env.NEXT_PUBLIC_APP_URL}/${locale}/budget-analyzer`,
-      siteName: 'FinDash',
+      siteName: 'FinHatch',
       images: [
         {
           url: `${process.env.NEXT_PUBLIC_APP_URL}/og-budget-analyzer.jpg`,

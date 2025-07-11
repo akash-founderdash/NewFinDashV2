@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: AffordabilityPageProps): Prom
 	  type: 'website',
 	  locale: locale,
 	  url: `${process.env.NEXT_PUBLIC_APP_URL}/${locale}/can-i-afford-this`,
-	  siteName: 'FinDash',
+	  siteName: 'FinHatch',
 	  images: [
 		{
 		  url: `${process.env.NEXT_PUBLIC_APP_URL}/og-affordability.jpg`,

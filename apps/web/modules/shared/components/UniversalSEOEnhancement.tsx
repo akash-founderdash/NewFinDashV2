@@ -250,7 +250,7 @@ function addBreadcrumbSchema(tool: string, locale: string) {
       {
         '@type': 'ListItem',
         position: 2,
-        name: 'FinDash',
+        name: 'FinHatch',
         item: `${process.env.NEXT_PUBLIC_APP_URL}/${locale}`
       },
       {

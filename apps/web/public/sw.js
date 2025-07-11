@@ -202,7 +202,7 @@ async function getOfflinePage() {
     <!DOCTYPE html>
     <html>
       <head>
-        <title>Offline - FinDash</title>
+        <title>Offline - FinHatch</title>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <style>
@@ -244,7 +244,7 @@ async function getOfflinePage() {
       <body>
         <div class="container">
           <h1>📱 You're Offline</h1>
-          <p>Don't worry! You can still use FinDash when you're back online.</p>
+          <p>Don't worry! You can still use FinHatch when you're back online.</p>
           <button onclick="window.location.reload()">Try Again</button>
         </div>
       </body>

@@ -11,13 +11,13 @@ export function Footer() {
 							<Calculator className="w-4 h-4" />
 						</div>
 						<span className="font-semibold text-gray-900 dark:text-gray-100">
-							FinDash
+							FinHatch
 						</span>
 					</div>
 
 					{/* Copyright */}
 					<p className="text-sm text-gray-600 dark:text-gray-400">
-						© {new Date().getFullYear()} FinDash. Smart
+						© {new Date().getFullYear()} FinHatch. Smart
 						money decisions made simple.
 					</p>
 

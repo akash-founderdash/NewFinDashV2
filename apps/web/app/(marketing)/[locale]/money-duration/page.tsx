@@ -120,11 +120,11 @@ export default async function MoneyDurationPage({ params }: MoneyDurationPagePro
 		url: `${process.env.NEXT_PUBLIC_APP_URL}/${locale}/money-duration`,
 		author: {
 			'@type': 'Organization',
-			name: 'FinDash',
+			name: 'FinHatch',
 		},
 		publisher: {
 			'@type': 'Organization',
-			name: 'FinDash',
+			name: 'FinHatch',
 		},
 		inLanguage: locale,
 		isAccessibleForFree: true,

@@ -67,7 +67,7 @@ export async function generateMetadata({ params }: Props) {
       google: process.env.GOOGLE_SITE_VERIFICATION,
     },
     category: 'finance',
-    classification: 'FinDash',
+    classification: 'FinHatch',
     other: {
       'msapplication-TileColor': '#8b5cf6',
       'theme-color': '#8b5cf6',
@@ -119,11 +119,11 @@ export default async function EMICalculatorRoute({ params }: Props) {
     url: `${process.env.NEXT_PUBLIC_APP_URL}/${locale}/emi-calculator`,
     author: {
       '@type': 'Organization',
-      name: 'FinDash',
+      name: 'FinHatch',
     },
     publisher: {
       '@type': 'Organization',
-      name: 'FinDash',
+      name: 'FinHatch',
     },
     inLanguage: locale,
     isAccessibleForFree: true,

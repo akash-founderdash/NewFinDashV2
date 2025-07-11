@@ -41,7 +41,7 @@ input[cmdk-input] {
 	@apply border-none focus-visible:ring-0;
 }
 
-/* Custom Animations for FinDash */
+/* Custom Animations for FinHatch */
 @keyframes fade-in {
 	from {
 		opacity: 0;

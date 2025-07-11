@@ -1333,7 +1333,7 @@
 	},
 	"offline": {
 		"title": "You're Offline",
-		"description": "Don't worry! You can still use FinDash when you're back online.",
+		"description": "Don't worry! You can still use FinHatch when you're back online.",
 		"tryAgain": "Try Again",
 		"message": "It looks like you're not connected to the internet. Some features may not work properly."
 	}
