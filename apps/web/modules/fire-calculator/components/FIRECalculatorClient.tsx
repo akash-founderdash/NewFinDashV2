@@ -4,12 +4,12 @@ import { Badge } from "@ui/components/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@ui/components/card";
 import { Separator } from "@ui/components/separator";
 import {
-    Calculator,
-    Clock,
-    Info,
-    Lightbulb,
-    Target,
-    TrendingUp
+	Calculator,
+	Clock,
+	Info,
+	Lightbulb,
+	Target,
+	TrendingUp
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -21,6 +21,8 @@ import { generateSessionId } from "../../../lib/utils/fireCalculations";
 import { FIRECalculatorForm } from "./FIRECalculatorForm";
 import { FIREResultsDisplay } from "./FIREResultsDisplay";
 
+
+// Main Component for FIRE Calculator
 export function FIRECalculatorClient() {
 	const [results, setResults] = useState<FirePlanResult | null>(null);
 	const [input, setInput] = useState<FirePlanInput | null>(null);
