@@ -8,7 +8,7 @@ export const usePurchases = (organizationId?: string) => {
 	const { data: purchases } = usePurchasesQuery(organizationId);
 
 	const { activePlan, hasSubscription, hasPurchase } = createPurchasesHelper(
-		purchases ?? [],
+		(purchases ?? []) as any[],
 	);
 
 	return { purchases, activePlan, hasSubscription, hasPurchase };
