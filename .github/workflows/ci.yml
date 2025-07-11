@@ -23,9 +23,7 @@ jobs:
           cache: 'pnpm'
 
       - name: Install pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 9.3.0
+        run: npm install -g pnpm@9.3.0
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -87,9 +85,7 @@ jobs:
           node-version: '20'
 
       - name: Install pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 9.3.0
+        run: npm install -g pnpm@9.3.0
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -118,9 +114,7 @@ jobs:
           node-version: '20'
 
       - name: Install pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 9.3.0
+        run: npm install -g pnpm@9.3.0
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -128,10 +122,10 @@ jobs:
       - name: Build application
         run: pnpm build
         env:
-          NEXT_PUBLIC_SUPABASE_URL: "https://placeholder.supabase.co"
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: "placeholder-key"
-          SUPABASE_SERVICE_ROLE_KEY: "placeholder-service-key"
-          NEXT_PUBLIC_SITE_URL: "https://localhost:3000"
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL }}
 
       - name: Run Lighthouse CI
         uses: treosh/lighthouse-ci-action@v12
