@@ -18,67 +18,67 @@ export async function generateMetadata({ params }: MoneyDurationPageProps): Prom
   const { locale } = await params;
 
   return {
-    title: 'How Long Will My Money Last? - Money Duration Calculator',
-    description: 'Calculate how long your savings will last based on your monthly expenses and income. Plan your financial future with our money duration calculator.',
-    keywords: 'money duration calculator, savings calculator, how long will money last, financial planning, retirement planning, budget planning, expense calculator, financial duration, money management, cash flow calculator',
-    authors: [{ name: 'FinDash' }],
-    creator: 'FinDash',
-    publisher: 'FinDash',
-    formatDetection: {
-      email: false,
-      address: false,
-      telephone: false,
-    },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        'max-video-preview': -1,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
-    },
-    openGraph: {
-      title: 'Money Duration Calculator - How Long Will Your Money Last?',
-      description: 'Calculate how long your savings will last based on your monthly expenses and income. Free financial planning tool.',
-      type: 'website',
-      locale: locale,
-      url: `${process.env.NEXT_PUBLIC_APP_URL}/${locale}/money-duration`,
-      siteName: 'FinDash',
-      images: [
-        {
-          url: `${process.env.NEXT_PUBLIC_APP_URL}/og-money-duration.jpg`,
-          width: 1200,
-          height: 630,
-          alt: 'Money Duration Calculator - How Long Will Your Money Last?',
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: 'Money Duration Calculator - How Long Will Your Money Last?',
-      description: 'Calculate how long your savings will last based on your monthly expenses and income.',
-      images: [`${process.env.NEXT_PUBLIC_APP_URL}/og-money-duration.jpg`],
-      creator: '@financialtools',
-    },
-    alternates: {
-      canonical: `${process.env.NEXT_PUBLIC_APP_URL}/${locale}/money-duration`,
-      languages: {
-        'en': `${process.env.NEXT_PUBLIC_APP_URL}/en/money-duration`,
-        'x-default': `${process.env.NEXT_PUBLIC_APP_URL}/en/money-duration`,
-      },
-    },
-    verification: {
-      google: process.env.GOOGLE_SITE_VERIFICATION,
-    },
-    category: 'finance',
-    classification: 'Financial Planning Tools',
-    other: {
-      'msapplication-TileColor': '#3b82f6',
-      'theme-color': '#3b82f6',
-    },
+	title: 'How Long Will My Money Last? - Money Duration Calculator',
+	description: 'Calculate how long your savings will last based on your monthly expenses and income. Plan your financial future with our money duration calculator.',
+	keywords: 'money duration calculator, savings calculator, how long will money last, financial planning, retirement planning, budget planning, expense calculator, financial duration, money management, cash flow calculator',
+	authors: [{ name: 'FinHatch' }],
+	creator: 'FinHatch',
+	publisher: 'FinHatch',
+	formatDetection: {
+	  email: false,
+	  address: false,
+	  telephone: false,
+	},
+	robots: {
+	  index: true,
+	  follow: true,
+	  googleBot: {
+		index: true,
+		follow: true,
+		'max-video-preview': -1,
+		'max-image-preview': 'large',
+		'max-snippet': -1,
+	  },
+	},
+	openGraph: {
+	  title: 'Money Duration Calculator - How Long Will Your Money Last?',
+	  description: 'Calculate how long your savings will last based on your monthly expenses and income. Free financial planning tool.',
+	  type: 'website',
+	  locale: locale,
+	  url: `${process.env.NEXT_PUBLIC_APP_URL}/${locale}/money-duration`,
+	  siteName: 'FinHatch',
+	  images: [
+		{
+		  url: `${process.env.NEXT_PUBLIC_APP_URL}/og-money-duration.jpg`,
+		  width: 1200,
+		  height: 630,
+		  alt: 'Money Duration Calculator - How Long Will Your Money Last?',
+		},
+	  ],
+	},
+	twitter: {
+	  card: 'summary_large_image',
+	  title: 'Money Duration Calculator - How Long Will Your Money Last?',
+	  description: 'Calculate how long your savings will last based on your monthly expenses and income.',
+	  images: [`${process.env.NEXT_PUBLIC_APP_URL}/og-money-duration.jpg`],
+	  creator: '@financialtools',
+	},
+	alternates: {
+	  canonical: `${process.env.NEXT_PUBLIC_APP_URL}/${locale}/money-duration`,
+	  languages: {
+		'en': `${process.env.NEXT_PUBLIC_APP_URL}/en/money-duration`,
+		'x-default': `${process.env.NEXT_PUBLIC_APP_URL}/en/money-duration`,
+	  },
+	},
+	verification: {
+	  google: process.env.GOOGLE_SITE_VERIFICATION,
+	},
+	category: 'finance',
+	classification: 'Financial Planning Tools',
+	other: {
+	  'msapplication-TileColor': '#3b82f6',
+	  'theme-color': '#3b82f6',
+	},
   };
 }
 

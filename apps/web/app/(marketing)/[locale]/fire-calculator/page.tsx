@@ -8,9 +8,9 @@ import { UniversalSEOEnhancement } from "../../../../modules/shared/components/U
 import { Skeleton } from "../../../../modules/ui/components/skeleton";
 
 interface FireCalculatorPageProps {
-	params: Promise<{
-		locale: string;
-	}>;
+  params: Promise<{
+    locale: string;
+  }>;
 }
 
 export async function generateMetadata({ params }: FireCalculatorPageProps): Promise<Metadata> {
@@ -21,9 +21,9 @@ export async function generateMetadata({ params }: FireCalculatorPageProps): Pro
     title: 'FIRE Calculator - Financial Independence Retire Early Calculator',
     description: 'Calculate when you can achieve Financial Independence and Retire Early (FIRE). Plan your path to financial freedom with our comprehensive FIRE calculator.',
     keywords: 'FIRE calculator, financial independence, retire early, financial planning, retirement calculator, financial freedom, investment calculator, early retirement, financial goals, wealth building, passive income, retirement planning',
-    authors: [{ name: 'FinDash' }],
-    creator: 'FinDash',
-    publisher: 'FinDash',
+    authors: [{ name: 'FinHatch' }],
+    creator: 'FinHatch',
+    publisher: 'FinHatch',
     formatDetection: {
       email: false,
       address: false,
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: FireCalculatorPageProps): Pro
       type: 'website',
       locale: locale,
       url: `${process.env.NEXT_PUBLIC_APP_URL}/${locale}/fire-calculator`,
-      siteName: 'FinDash',
+      siteName: 'FinHatch',
       images: [
         {
           url: `${process.env.NEXT_PUBLIC_APP_URL}/og-fire-calculator.jpg`,
@@ -94,71 +94,71 @@ function pick(obj: any, keys: string[]) {
 }
 
 export default async function FireCalculatorPage({ params }: FireCalculatorPageProps) {
-	const { locale } = await params;
-	setRequestLocale(locale);
+  const { locale } = await params;
+  setRequestLocale(locale);
 
-	// Validate locale
-	if (!["en", "de"].includes(locale)) {
-		notFound();
-	}
+  // Validate locale
+  if (!["en", "de"].includes(locale)) {
+    notFound();
+  }
 
-	// Get translations for client components
-	const messages = await getMessages({ locale });
-	const fireCalculatorMessages = pick(messages, ['fire', 'common', 'auth']);
+  // Get translations for client components
+  const messages = await getMessages({ locale });
+  const fireCalculatorMessages = pick(messages, ['fire', 'common', 'auth']);
 
-	// JSON-LD structured data for SEO
-	const jsonLd = {
-		'@context': 'https://schema.org',
-		'@type': 'WebApplication',
-		name: 'FIRE Calculator',
-		description: 'Calculate when you can achieve Financial Independence and Retire Early (FIRE)',
-		applicationCategory: 'FinanceApplication',
-		operatingSystem: 'Web',
-		offers: {
-			'@type': 'Offer',
-			price: '0',
-			priceCurrency: 'USD',
-		},
-		featureList: [
-			'FIRE Calculation',
-			'Retirement Planning',
-			'Financial Independence Analysis',
-			'Investment Projections',
-			'Savings Goal Planning',
-			'Early Retirement Planning'
-		],
-		url: `${process.env.NEXT_PUBLIC_APP_URL}/${locale}/fire-calculator`,
-		author: {
-			'@type': 'Organization',
-			name: 'FinDash',
-		},
-		publisher: {
-			'@type': 'Organization',
-			name: 'FinDash',
-		},
-		inLanguage: locale,
-		isAccessibleForFree: true,
-		usageInfo: 'Free FIRE calculator for retirement and financial independence planning',
-		keywords: 'FIRE calculator, financial independence, retire early, retirement planning',
-	};
+  // JSON-LD structured data for SEO
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'FIRE Calculator',
+    description: 'Calculate when you can achieve Financial Independence and Retire Early (FIRE)',
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Web',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+    featureList: [
+      'FIRE Calculation',
+      'Retirement Planning',
+      'Financial Independence Analysis',
+      'Investment Projections',
+      'Savings Goal Planning',
+      'Early Retirement Planning'
+    ],
+    url: `${process.env.NEXT_PUBLIC_APP_URL}/${locale}/fire-calculator`,
+    author: {
+      '@type': 'Organization',
+      name: 'FinDash',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'FinDash',
+    },
+    inLanguage: locale,
+    isAccessibleForFree: true,
+    usageInfo: 'Free FIRE calculator for retirement and financial independence planning',
+    keywords: 'FIRE calculator, financial independence, retire early, retirement planning',
+  };
 
-	return (
-		<>
-			<script
-				type="application/ld+json"
-				dangerouslySetInnerHTML={{
-					__html: JSON.stringify(jsonLd),
-				}}
-			/>
-			<NextIntlClientProvider messages={fireCalculatorMessages}>
-				<Suspense fallback={<Skeleton />}>
-					<UniversalSEOEnhancement 
-						tool="fire-calculator" 
-						locale={locale}
-					/>
-				</Suspense>
-				<FIRECalculatorClient />
-			</NextIntlClientProvider>
-		</>
-	);
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd),
+        }}
+      />
+      <NextIntlClientProvider messages={fireCalculatorMessages}>
+        <Suspense fallback={<Skeleton />}>
+          <UniversalSEOEnhancement 
+            tool="fire-calculator" 
+            locale={locale}
+          />
+        </Suspense>
+        <FIRECalculatorClient />
+      </NextIntlClientProvider>
+    </>
+  );
 }

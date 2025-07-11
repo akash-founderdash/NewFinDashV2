@@ -1,6 +1,6 @@
 {
-  "name": "FinDash - EMI Calculator & Budget Tracker",
-  "short_name": "FinDash",
+  "name": "FinHatch - EMI Calculator & Budget Tracker",
+  "short_name": "FinHatch",
   "description": "Comprehensive financial planning tools including EMI calculator, budget tracker, and financial analysis",
   "start_url": "/",
   "display": "standalone",

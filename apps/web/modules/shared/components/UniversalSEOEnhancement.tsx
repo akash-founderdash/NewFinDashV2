@@ -35,7 +35,7 @@ function generateStructuredData(tool: string, result: any) {
     '@type': 'WebApplication',
     provider: {
       '@type': 'Organization',
-      name: 'FinDash',
+      name: 'FinHatch',
       url: process.env.NEXT_PUBLIC_APP_URL,
     },
     applicationCategory: 'FinanceApplication',

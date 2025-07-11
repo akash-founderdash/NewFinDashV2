@@ -20,67 +20,67 @@ export async function generateMetadata({ params }: AffordabilityPageProps): Prom
   const { locale } = await params;
 
   return {
-    title: 'Can I Afford This? - Affordability Calculator',
-    description: 'Calculate if you can afford a purchase based on your income, expenses, and savings. Make informed financial decisions with our affordability calculator.',
-    keywords: 'affordability calculator, can i afford this, budget calculator, purchase decision, financial planning, expense analysis, income vs expenses, buying power, financial health, spending decision',
-    authors: [{ name: 'FinDash' }],
-    creator: 'FinDash',
-    publisher: 'FinDash',
-    formatDetection: {
-      email: false,
-      address: false,
-      telephone: false,
-    },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        'max-video-preview': -1,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
-    },
-    openGraph: {
-      title: 'Affordability Calculator - Can I Afford This?',
-      description: 'Calculate if you can afford a purchase based on your income, expenses, and savings. Make smart financial decisions.',
-      type: 'website',
-      locale: locale,
-      url: `${process.env.NEXT_PUBLIC_APP_URL}/${locale}/can-i-afford-this`,
-      siteName: 'FinDash',
-      images: [
-        {
-          url: `${process.env.NEXT_PUBLIC_APP_URL}/og-affordability.jpg`,
-          width: 1200,
-          height: 630,
-          alt: 'Affordability Calculator - Can I Afford This?',
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: 'Affordability Calculator - Can I Afford This?',
-      description: 'Calculate if you can afford a purchase based on your income, expenses, and savings.',
-      images: [`${process.env.NEXT_PUBLIC_APP_URL}/og-affordability.jpg`],
-      creator: '@financialtools',
-    },
-    alternates: {
-      canonical: `${process.env.NEXT_PUBLIC_APP_URL}/${locale}/can-i-afford-this`,
-      languages: {
-        'en': `${process.env.NEXT_PUBLIC_APP_URL}/en/can-i-afford-this`,
-        'x-default': `${process.env.NEXT_PUBLIC_APP_URL}/en/can-i-afford-this`,
-      },
-    },
-    verification: {
-      google: process.env.GOOGLE_SITE_VERIFICATION,
-    },
-    category: 'finance',
-    classification: 'Financial Planning Tools',
-    other: {
-      'msapplication-TileColor': '#10b981',
-      'theme-color': '#10b981',
-    },
+	title: 'Can I Afford This? - Affordability Calculator',
+	description: 'Calculate if you can afford a purchase based on your income, expenses, and savings. Make informed financial decisions with our affordability calculator.',
+	keywords: 'affordability calculator, can i afford this, budget calculator, purchase decision, financial planning, expense analysis, income vs expenses, buying power, financial health, spending decision',
+	authors: [{ name: 'FinHatch' }],
+	creator: 'FinHatch',
+	publisher: 'FinHatch',
+	formatDetection: {
+	  email: false,
+	  address: false,
+	  telephone: false,
+	},
+	robots: {
+	  index: true,
+	  follow: true,
+	  googleBot: {
+		index: true,
+		follow: true,
+		'max-video-preview': -1,
+		'max-image-preview': 'large',
+		'max-snippet': -1,
+	  },
+	},
+	openGraph: {
+	  title: 'Affordability Calculator - Can I Afford This?',
+	  description: 'Calculate if you can afford a purchase based on your income, expenses, and savings. Make smart financial decisions.',
+	  type: 'website',
+	  locale: locale,
+	  url: `${process.env.NEXT_PUBLIC_APP_URL}/${locale}/can-i-afford-this`,
+	  siteName: 'FinDash',
+	  images: [
+		{
+		  url: `${process.env.NEXT_PUBLIC_APP_URL}/og-affordability.jpg`,
+		  width: 1200,
+		  height: 630,
+		  alt: 'Affordability Calculator - Can I Afford This?',
+		},
+	  ],
+	},
+	twitter: {
+	  card: 'summary_large_image',
+	  title: 'Affordability Calculator - Can I Afford This?',
+	  description: 'Calculate if you can afford a purchase based on your income, expenses, and savings.',
+	  images: [`${process.env.NEXT_PUBLIC_APP_URL}/og-affordability.jpg`],
+	  creator: '@financialtools',
+	},
+	alternates: {
+	  canonical: `${process.env.NEXT_PUBLIC_APP_URL}/${locale}/can-i-afford-this`,
+	  languages: {
+		'en': `${process.env.NEXT_PUBLIC_APP_URL}/en/can-i-afford-this`,
+		'x-default': `${process.env.NEXT_PUBLIC_APP_URL}/en/can-i-afford-this`,
+	  },
+	},
+	verification: {
+	  google: process.env.GOOGLE_SITE_VERIFICATION,
+	},
+	category: 'finance',
+	classification: 'Financial Planning Tools',
+	other: {
+	  'msapplication-TileColor': '#10b981',
+	  'theme-color': '#10b981',
+	},
   };
 }
 

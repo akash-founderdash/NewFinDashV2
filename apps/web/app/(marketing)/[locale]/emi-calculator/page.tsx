@@ -14,9 +14,9 @@ export async function generateMetadata({ params }: Props) {
     title: t('title'),
     description: t('description'),
     keywords: 'EMI calculator, loan calculator, monthly installment, interest calculator, loan EMI, home loan, car loan, personal loan, education loan, mortgage calculator, financial planning, loan planning, EMI planning, interest calculation, loan comparison, financial tools, banking calculator, loan affordability, monthly payment calculator, loan analysis',
-    authors: [{ name: 'FinDash' }],
-    creator: 'FinDash',
-    publisher: 'FinDash',
+    authors: [{ name: 'FinHatch' }],
+    creator: 'FinHatch',
+    publisher: 'FinHatch',
     formatDetection: {
       email: false,
       address: false,
@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: Props) {
       type: 'website',
       locale: locale,
       url: `${process.env.NEXT_PUBLIC_APP_URL}/${locale}/emi-calculator`,
-      siteName: 'FinDash',
+      siteName: 'FinHatch',
       images: [
         {
           url: `${process.env.NEXT_PUBLIC_APP_URL}/og-emi-calculator.jpg`,

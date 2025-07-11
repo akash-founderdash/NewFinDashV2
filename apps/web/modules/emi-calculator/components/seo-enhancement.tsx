@@ -25,7 +25,7 @@ export function SEOEnhancement({ calculationResult }: SEOEnhancementProps) {
         description: `Monthly EMI: ₹${calculationResult.monthlyEmi.toLocaleString('en-IN')}`,
         provider: {
           '@type': 'Organization',
-          name: 'FinDash',
+          name: 'FinHatch',
         },
         offers: {
           '@type': 'Offer',
