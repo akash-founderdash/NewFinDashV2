@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@ui/components/card';
 import { Separator } from '@ui/components/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@ui/components/tabs';
 import {
+  ArrowLeft,
   Calculator,
   Calendar,
   Download,
@@ -17,6 +18,7 @@ import {
   TrendingUp
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import Link from 'next/link';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { convertTenureToMonths, type EMIInputs, type EMIResult } from '../../../lib/emi-calculator';
@@ -228,45 +230,69 @@ export function EnhancedEMICalculator({
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
-      <div className="max-w-7xl mx-auto p-6">
-        {/* Enhanced Header */}
-        <div className="text-center mb-8 pt-8">
-          <div className="inline-flex items-center gap-4 mb-6">
-            <div className="p-4 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl shadow-xl">
-              <Calculator className="h-8 w-8 text-white" />
+    <div className="min-h-screen bg-gradient-to-br from-violet-50 via-purple-50 to-pink-50 dark:from-gray-900 dark:via-purple-900 dark:to-violet-900 relative overflow-hidden">
+      {/* Animated Background */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br from-purple-400 to-pink-400 rounded-full mix-blend-multiply filter blur-xl opacity-20" />
+        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-gradient-to-br from-blue-400 to-violet-400 rounded-full mix-blend-multiply filter blur-xl opacity-20" />
+      </div>
+      <div className="container mx-auto px-4 py-6 md:py-8 relative z-10">
+        {/* Header */}
+        <div className="mb-8 animate-slide-up">
+          <Link
+            href="/"
+            className="inline-flex items-center text-gray-600 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 transition-all duration-300 group"
+          >
+            <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
+            <span className="font-medium">Back to Tools</span>
+          </Link>
+        </div>
+        <div className="max-w-7xl mx-auto">
+          {/* Hero Section */}
+          <div className="text-center mb-8 md:mb-12 animate-slide-up animation-delay-200">
+            <div className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-100 to-pink-100 dark:from-purple-900 dark:to-pink-900 px-4 md:px-6 py-2 md:py-3 rounded-full mb-4 md:mb-6">
+              <Calculator className="w-4 md:w-5 h-4 md:h-5 text-purple-600 dark:text-purple-400" />
+              <span className="text-xs md:text-sm font-medium text-purple-700 dark:text-purple-300">
+                Enhanced EMI Calculator
+              </span>
             </div>
-            <div>
-              <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400 bg-clip-text text-transparent">
+            <h1 className="text-3xl md:text-4xl lg:text-6xl font-extrabold mb-3 md:mb-4">
+              <span className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
                 {t('enhanced.title')}
-              </h1>
-              <p className="text-lg text-gray-600 dark:text-gray-300 font-medium mt-2">
-                {t('enhanced.subtitle')}
-              </p>
-            </div>
+              </span>
+            </h1>
+            <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto px-4">
+              {t('enhanced.subtitle')}
+            </p>
           </div>
         </div>
 
         {/* Main Content */}
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-4 mb-8">
-            <TabsTrigger value="basic" className="flex items-center gap-2">
-              <Home className="h-4 w-4" />
-              {t('tabsAdvanced.basic')}
-            </TabsTrigger>
-            <TabsTrigger value="advanced" className="flex items-center gap-2">
-              <TrendingUp className="h-4 w-4" />
-              {t('tabsAdvanced.advanced')}
-            </TabsTrigger>
-            <TabsTrigger value="partPayment" className="flex items-center gap-2">
-              <PiggyBank className="h-4 w-4" />
-              {t('tabsAdvanced.partPayment')}
-            </TabsTrigger>
-            <TabsTrigger value="statement" className="flex items-center gap-2">
-              <FileText className="h-4 w-4" />
-              {t('tabsAdvanced.statement')}
-            </TabsTrigger>
-          </TabsList>
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-8">
+          <div className="flex flex-col gap-4">
+            <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 bg-white/50 dark:bg-white/10 backdrop-blur-xl p-2 rounded-2xl">
+              <TabsTrigger value="basic" className="rounded-xl text-xs md:text-sm px-2 py-2 flex items-center gap-2 justify-center">
+                <Home className="h-4 w-4" />
+                <span className="hidden sm:inline">Details</span>
+                <span className="sm:hidden">Details</span>
+              </TabsTrigger>
+              <TabsTrigger value="advanced" className="rounded-xl text-xs md:text-sm px-2 py-2 flex items-center gap-2 justify-center">
+                <TrendingUp className="h-4 w-4" />
+                <span className="hidden sm:inline">Advanced Analysis</span>
+                <span className="sm:hidden">Advanced</span>
+              </TabsTrigger>
+              <TabsTrigger value="partPayment" className="rounded-xl text-xs md:text-sm px-2 py-2 flex items-center gap-2 justify-center">
+                <PiggyBank className="h-4 w-4" />
+                <span className="hidden sm:inline">Part Payment</span>
+                <span className="sm:hidden">Part Payment</span>
+              </TabsTrigger>
+              <TabsTrigger value="statement" className="rounded-xl text-xs md:text-sm px-2 py-2 flex items-center gap-2 justify-center">
+                <FileText className="h-4 w-4" />
+                <span className="hidden sm:inline">Statement</span>
+                <span className="sm:hidden">Statement</span>
+              </TabsTrigger>
+            </TabsList>
+          </div>
 
           {/* Basic Tab */}
           <TabsContent value="basic" className="space-y-8">
