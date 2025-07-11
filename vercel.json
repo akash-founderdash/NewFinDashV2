@@ -34,11 +34,6 @@
   "devCommand": "cd apps/web && pnpm dev",
   "framework": "nextjs",
   "outputDirectory": "apps/web/.next",
-  "functions": {
-    "apps/web/app/api/**/*.ts": {
-      "maxDuration": 10
-    }
-  },
   "headers": [
     {
       "source": "/(.*)",
