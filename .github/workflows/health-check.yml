@@ -1,0 +1,75 @@
+name: Health Check
+
+on:
+  schedule:
+    # Run every 6 hours
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    name: Monitor Deployment Health
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Website Health
+        id: health-check
+        run: |
+          URL="${{ secrets.DEPLOYMENT_URL || 'https://your-app.vercel.app' }}"
+          echo "Checking health of: $URL"
+          
+          HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" "$URL" || echo "000")
+          
+          if [ "$HTTP_CODE" = "200" ]; then
+            echo "✅ Website is healthy (HTTP $HTTP_CODE)"
+            echo "status=success" >> $GITHUB_OUTPUT
+          else
+            echo "❌ Website is unhealthy (HTTP $HTTP_CODE)"
+            echo "status=failure" >> $GITHUB_OUTPUT
+            exit 1
+          fi
+
+      - name: Notify if Down
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: '🚨 Website is Down',
+              body: `The deployment health check failed at ${new Date().toISOString()}.
+              
+              **Details:**
+              - URL: ${{ secrets.DEPLOYMENT_URL || 'https://your-app.vercel.app' }}
+              - Workflow: ${{ github.workflow }}
+              - Run ID: ${{ github.run_id }}
+              
+              Please investigate immediately.`,
+              labels: ['bug', 'urgent', 'health-check']
+            })
+
+      - name: Performance Check
+        if: success()
+        run: |
+          echo "Running performance check..."
+          URL="${{ secrets.DEPLOYMENT_URL || 'https://your-app.vercel.app' }}"
+          
+          RESPONSE=$(curl -o /dev/null -s -w "Response Time: %{time_total}s\nHTTP Code: %{http_code}\nSize: %{size_download} bytes\n" "$URL")
+          
+          echo "📊 Performance Metrics:"
+          echo "$RESPONSE"
+          
+          # Extract response time for comparison
+          RESPONSE_TIME=$(echo "$RESPONSE" | grep "Response Time" | cut -d' ' -f3 | cut -d's' -f1)
+          
+          # Alert if response time is too slow (> 5 seconds)
+          if (( $(echo "$RESPONSE_TIME > 5" | bc -l) )); then
+            echo "⚠️ Slow response time detected: ${RESPONSE_TIME}s"
+          else
+            echo "✅ Response time is acceptable: ${RESPONSE_TIME}s"
+          fi

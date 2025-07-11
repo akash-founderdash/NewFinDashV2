@@ -1,0 +1,37 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://yourfinancialtools.com/sitemap.xml
+
+# Directories
+Allow: /emi-calculator
+Allow: /budget-tracker
+Allow: /auth/login
+Allow: /auth/signup
+
+# Disallow admin and private areas
+Disallow: /admin/
+Disallow: /app/admin/
+Disallow: /api/
+Disallow: /_next/
+Disallow: /private/
+
+# Allow search engines to crawl important pages
+Allow: /en/
+Allow: /fr/
+Allow: /es/
+Allow: /de/
+
+# Crawl delay
+Crawl-delay: 1
+
+# Specific bots
+User-agent: Googlebot
+Crawl-delay: 1
+
+User-agent: Bingbot
+Crawl-delay: 1
+
+User-agent: Slurp
+Crawl-delay: 1

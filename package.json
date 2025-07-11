@@ -1,0 +1,42 @@
+{
+	"name": "supastarter-nextjs",
+	"private": true,
+	"scripts": {
+		"build": "dotenv -c -- turbo build",
+		"dev": "dotenv -c -- turbo dev --concurrency 15",
+		"start": "dotenv -c -- turbo start",
+		"lint": "biome lint .",
+		"clean": "turbo clean",
+		"format": "biome format . --write",
+		"db:push": "supabase db push",
+		"db:reset": "supabase db reset --linked",
+		"db:pull": "supabase db pull",
+		"db:migrate": "dotenv -c -e .env.local -- node scripts/migrate-supabase.js migrate",
+		"db:status": "dotenv -c -e .env.local -- node scripts/migrate-supabase.js status",
+		"db:rollback": "dotenv -c -e .env.local -- node scripts/migrate-supabase.js rollback",
+		"db:backup": "dotenv -c -e .env.local -- node scripts/migrate-supabase.js backup",
+		"db:help": "dotenv -c -e .env.local -- node scripts/migrate-supabase.js help"
+	},
+	"engines": {
+		"node": ">=20"
+	},
+	"packageManager": "pnpm@9.3.0",
+	"devDependencies": {
+		"@biomejs/biome": "1.9.4",
+		"@repo/tsconfig": "workspace:*",
+		"@types/node": "^22.15.30",
+		"dotenv-cli": "^8.0.0",
+		"supabase": "^2.30.4",
+		"turbo": "^2.5.4",
+		"typescript": "5.8.3"
+	},
+	"pnpm": {
+		"overrides": {
+			"@types/react": "19.0.0",
+			"@types/react-dom": "19.0.0"
+		}
+	},
+	"dependencies": {
+		"recharts": "^3.0.2"
+	}
+}
