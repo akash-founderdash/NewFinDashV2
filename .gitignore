@@ -49,3 +49,4 @@ dist/
 .cursor
 
 /Documents
+.vercel
