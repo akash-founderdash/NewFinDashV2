@@ -1,8 +1,6 @@
 import { config } from "@repo/config";
 import {
 	db,
-	getInvitationById,
-	getPurchasesByOrganizationId,
 	getPurchasesByUserId,
 } from "@repo/database";
 import { getUserByEmail } from "@repo/database";
@@ -13,18 +11,18 @@ import { cancelSubscription } from "@repo/payments";
 import { getBaseUrl } from "@repo/utils";
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
+
 import {
 	admin,
 	createAuthMiddleware,
 	magicLink,
 	openAPI,
-	organization,
 	twoFactor,
 	username,
 } from "better-auth/plugins";
 import { passkey } from "better-auth/plugins/passkey";
 import { parse as parseCookies } from "cookie";
-import { updateSeatsInOrganizationSubscription } from "./lib/organization";
+
 import { invitationOnlyPlugin } from "./plugins/invitation-only";
 
 const getLocaleFromRequest = (request?: Request) => {
@@ -61,31 +59,7 @@ export const auth = betterAuth({
 	},
 	hooks: {
 		after: createAuthMiddleware(async (ctx) => {
-			if (ctx.path.startsWith("/organization/accept-invitation")) {
-				const { invitationId } = ctx.body;
-
-				if (!invitationId) {
-					return;
-				}
-
-				const invitation = await getInvitationById(invitationId);
-
-				if (!invitation) {
-					return;
-				}
-
-				await updateSeatsInOrganizationSubscription(
-					invitation.organizationId,
-				);
-			} else if (ctx.path.startsWith("/organization/remove-member")) {
-				const { organizationId } = ctx.body;
-
-				if (!organizationId) {
-					return;
-				}
-
-				await updateSeatsInOrganizationSubscription(organizationId);
-			}
+			
 		}),
 		before: createAuthMiddleware(async (ctx) => {
 			if (
@@ -93,12 +67,9 @@ export const auth = betterAuth({
 				ctx.path.startsWith("/organization/delete")
 			) {
 				const userId = ctx.context.session?.session.userId;
-				const { organizationId } = ctx.body;
 
-				if (userId || organizationId) {
-					const purchases = organizationId
-						? await getPurchasesByOrganizationId(organizationId)
-						: await getPurchasesByUserId(userId!);
+				if (userId) {
+					const purchases = await getPurchasesByUserId(userId!);
 					const subscriptions = purchases.filter(
 						(purchase) =>
 							purchase.type === "SUBSCRIPTION" &&
@@ -216,33 +187,7 @@ export const auth = betterAuth({
 				});
 			},
 		}),
-		organization({
-			sendInvitationEmail: async (
-				{ email, id, organization },
-				request,
-			) => {
-				const locale = getLocaleFromRequest(request);
-				const existingUser = await getUserByEmail(email);
-
-				const url = new URL(
-					existingUser ? "/auth/login" : "/auth/signup",
-					getBaseUrl(),
-				);
-
-				url.searchParams.set("invitationId", id);
-				url.searchParams.set("email", email);
-
-				await sendEmail({
-					to: email,
-					templateId: "organizationInvitation",
-					locale,
-					context: {
-						organizationName: organization.name,
-						url: url.toString(),
-					},
-				});
-			},
-		}),
+		
 		openAPI(),
 		invitationOnlyPlugin(),
 		twoFactor(),
@@ -254,19 +199,8 @@ export const auth = betterAuth({
 	},
 });
 
-export * from "./lib/organization";
+
 
 export type Session = typeof auth.$Infer.Session;
 
-export type ActiveOrganization = NonNullable<
-	Awaited<ReturnType<typeof auth.api.getFullOrganization>>
->;
 
-export type Organization = typeof auth.$Infer.Organization;
-
-export type OrganizationMemberRole =
-	ActiveOrganization["members"][number]["role"];
-
-export type OrganizationInvitationStatus = typeof auth.$Infer.Invitation.status;
-
-export type OrganizationMetadata = Record<string, unknown> | undefined;

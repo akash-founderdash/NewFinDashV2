@@ -15,32 +15,9 @@ export const getSession = cache(async () => {
 	return session;
 });
 
-export const getActiveOrganization = cache(async (slug: string) => {
-	try {
-		const activeOrganization = await auth.api.getFullOrganization({
-			query: {
-				organizationSlug: slug,
-			},
-			headers: await headers(),
-		});
 
-		return activeOrganization;
-	} catch (error) {
-		return null;
-	}
-});
 
-export const getOrganizationList = cache(async () => {
-	try {
-		const organizationList = await auth.api.listOrganizations({
-			headers: await headers(),
-		});
 
-		return organizationList;
-	} catch (error) {
-		return [];
-	}
-});
 
 export const getUserAccounts = cache(async () => {
 	try {

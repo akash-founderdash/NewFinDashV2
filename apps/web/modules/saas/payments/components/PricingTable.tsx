@@ -1,7 +1,7 @@
 "use client";
 import { LocaleLink } from "@i18n/routing";
 import { type Config, config } from "@repo/config";
-import { usePlanData } from "@saas/payments/hooks/plan-data";
+
 import { useCreateCheckoutLinkMutation } from "@saas/payments/lib/api";
 import type { PlanId } from "@saas/payments/types";
 import { useLocaleCurrency } from "@shared/hooks/locale-currency";
@@ -38,7 +38,7 @@ export function PricingTable({
 	const [loading, setLoading] = useState<PlanId | false>(false);
 	const [interval, setInterval] = useState<"month" | "year">("month");
 
-	const { planData } = usePlanData();
+	
 
 	const createCheckoutLinkMutation = useCreateCheckoutLinkMutation();
 
@@ -120,8 +120,9 @@ export function PricingTable({
 					.map(([planId, plan]) => {
 						const { isFree, isEnterprise, prices, recommended } =
 							plan;
-						const { title, description, features } =
-							planData[planId as keyof typeof planData];
+						const title = planId;
+						const description = "";
+						const features: string[] = [];
 
 						let price = prices?.find(
 							(price) =>

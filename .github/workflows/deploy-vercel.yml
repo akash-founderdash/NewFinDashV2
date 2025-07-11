@@ -45,8 +45,7 @@ jobs:
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
 
       - name: 🏗️ Build Project Artifacts
-        # run: vercel build --prod --token=$VERCEL_TOKEN
-        run: NEXT_IGNORE_TYPE_ERRORS=true pnpm build
+        run: vercel build --prod --token=$VERCEL_TOKEN
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}

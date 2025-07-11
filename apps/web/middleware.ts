@@ -2,7 +2,6 @@ import { routing } from "@i18n/routing";
 import { config as appConfig } from "@repo/config";
 // import { createPurchasesHelper } from "@repo/payments/lib/helper";
 import {
-	getOrganizationsForSession,
 	getSession,
 } from "@shared/lib/middleware-helpers";
 import createMiddleware from "next-intl/middleware";
@@ -58,26 +57,7 @@ export default async function middleware(req: NextRequest) {
 			response.cookies.set(appConfig.i18n.localeCookieName, locale);
 		}
 
-		if (
-			appConfig.organizations.enable &&
-			appConfig.organizations.requireOrganization &&
-			pathname === "/app"
-		) {
-			const organizations = await getOrganizationsForSession(req);
-			const organization =
-				organizations.find(
-					(org) => org.id === session?.session.activeOrganizationId,
-				) || organizations[0];
-
-			return NextResponse.redirect(
-				new URL(
-					organization
-						? `/app/${organization.slug}`
-						: "/app/new-organization",
-					origin,
-				),
-			);
-		}
+		
 
 		const hasFreePlan = Object.values(appConfig.payments.plans).some(
 			(plan) => "isFree" in plan,

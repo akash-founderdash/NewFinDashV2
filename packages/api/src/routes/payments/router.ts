@@ -1,8 +1,7 @@
 import { type Config, config } from "@repo/config";
-import { getOrganizationMembership } from "@repo/database";
+
 import {
 	PurchaseSchema,
-	getOrganizationById,
 	getPurchaseById,
 } from "@repo/database";
 import { logger } from "@repo/logs";
@@ -112,18 +111,13 @@ export const paymentsRouter = new Hono()
 					? price.trialPeriodDays
 					: undefined;
 
-			const organization = organizationId
-				? await getOrganizationById(organizationId)
-				: undefined;
+			const organization = undefined;
 
 			if (organization === null) {
 				throw new HTTPException(404);
 			}
 
-			const seats =
-				organization && price && "seatBased" in price && price.seatBased
-					? organization.members.length
-					: undefined;
+			const seats = undefined;
 
 			try {
 				const checkoutLink = await createCheckoutLink({
@@ -183,14 +177,7 @@ export const paymentsRouter = new Hono()
 			}
 
 			if (purchase.organizationId) {
-				const userOrganizationMembership =
-					await getOrganizationMembership(
-						purchase.organizationId,
-						user.id,
-					);
-				if (userOrganizationMembership?.role !== "owner") {
-					throw new HTTPException(403);
-				}
+				throw new HTTPException(403);
 			}
 
 			if (purchase.userId && purchase.userId !== user.id) {

@@ -9,12 +9,12 @@ import { mergeOpenApiSchemas } from "./lib/openapi-schema";
 import { corsMiddleware } from "./middleware/cors";
 import { loggerMiddleware } from "./middleware/logger";
 import { adminRouter } from "./routes/admin/router";
-import { aiRouter } from "./routes/ai";
+
 import { authRouter } from "./routes/auth";
 import { contactRouter } from "./routes/contact/router";
 import { healthRouter } from "./routes/health";
 import { newsletterRouter } from "./routes/newsletter";
-import { organizationsRouter } from "./routes/organizations/router";
+
 import { paymentsRouter } from "./routes/payments/router";
 import { uploadsRouter } from "./routes/uploads";
 import { webhooksRouter } from "./routes/webhooks";
@@ -27,12 +27,10 @@ app.use(corsMiddleware);
 const appRouter = app
 	.route("/", authRouter)  // Re-enabled: Using Better Auth
 	.route("/", webhooksRouter)
-	.route("/", aiRouter)
 	.route("/", uploadsRouter)
 	.route("/", paymentsRouter)
 	.route("/", contactRouter)
 	.route("/", newsletterRouter)
-	.route("/", organizationsRouter)
 	.route("/", adminRouter)
 	.route("/", healthRouter);
 

@@ -1,7 +1,7 @@
 "use client";
 import { config } from "@repo/config";
 import { useSession } from "@saas/auth/hooks/use-session";
-import { useActiveOrganization } from "@saas/organizations/hooks/use-active-organization";
+
 import { UserMenu } from "@saas/shared/components/UserMenu";
 import { Logo } from "@shared/components/Logo";
 import { cn } from "@ui/lib";
@@ -16,19 +16,17 @@ import {
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { OrganzationSelect } from "../../organizations/components/OrganizationSelect";
+
 
 export function NavBar() {
 	const t = useTranslations();
 	const pathname = usePathname();
 	const { user } = useSession();
-	const { activeOrganization } = useActiveOrganization();
+	
 
 	const { useSidebarLayout } = config.ui.saas;
 
-	const basePath = activeOrganization
-		? `/app/${activeOrganization.slug}`
-		: "/app";
+		const basePath = "/app";
 
 	const menuItems = [
 		{
@@ -37,24 +35,6 @@ export function NavBar() {
 			icon: HomeIcon,
 			isActive: pathname === basePath,
 		},
-		{
-			label: t("app.menu.aiChatbot"),
-			href: activeOrganization
-				? `/app/${activeOrganization.slug}/chatbot`
-				: "/app/chatbot",
-			icon: BotMessageSquareIcon,
-			isActive: pathname.includes("/chatbot"),
-		},
-		...(activeOrganization
-			? [
-					{
-						label: t("app.menu.organizationSettings"),
-						href: `${basePath}/settings`,
-						icon: SettingsIcon,
-						isActive: pathname.startsWith(`${basePath}/settings/`),
-					},
-				]
-			: []),
 		{
 			label: t("app.menu.accountSettings"),
 			href: "/app/settings",
@@ -97,28 +77,7 @@ export function NavBar() {
 							<Logo />
 						</Link>
 
-						{config.organizations.enable &&
-							!config.organizations.hideOrganization && (
-								<>
-									<span
-										className={cn(
-											"hidden opacity-30 md:block",
-											{
-												"md:hidden": useSidebarLayout,
-											},
-										)}
-									>
-										<ChevronRightIcon className="size-4" />
-									</span>
-
-									<OrganzationSelect
-										className={cn({
-											"md:-mx-2 md:mt-2":
-												useSidebarLayout,
-										})}
-									/>
-								</>
-							)}
+						
 					</div>
 
 					<div

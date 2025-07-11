@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { config } from "@repo/config";
 import { useAuthErrorMessages } from "@saas/auth/hooks/errors-messages";
 import { sessionQueryKey } from "@saas/auth/lib/api";
-import { OrganizationInvitationAlert } from "@saas/organizations/components/OrganizationInvitationAlert";
+
 import { useRouter } from "@shared/hooks/router";
 import { useQueryClient } from "@tanstack/react-query";
 import { Alert, AlertDescription, AlertTitle } from "@ui/components/alert";
@@ -170,9 +170,7 @@ export function LoginForm() {
 				</Alert>
 			) : (
 				<>
-					{invitationId && (
-						<OrganizationInvitationAlert className="mb-6" />
-					)}
+					
 
 					<Form {...form}>
 						<form

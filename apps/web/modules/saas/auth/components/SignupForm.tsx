@@ -3,7 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { config } from "@repo/config";
 import { useAuthErrorMessages } from "@saas/auth/hooks/errors-messages";
-import { OrganizationInvitationAlert } from "@saas/organizations/components/OrganizationInvitationAlert";
+
 import { useFormErrors } from "@shared/hooks/form-errors";
 import { Alert, AlertDescription, AlertTitle } from "@ui/components/alert";
 import { Button } from "@ui/components/button";
@@ -132,9 +132,7 @@ export function SignupForm({ prefillEmail }: { prefillEmail?: string }) {
 				</Alert>
 			) : (
 				<>
-					{invitationId && (
-						<OrganizationInvitationAlert className="mb-6" />
-					)}
+					
 
 					<Form {...form}>
 						<form

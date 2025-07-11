@@ -1,5 +1,6 @@
 import { config } from "@repo/config";
-import { getOrganizationList, getSession } from "@saas/auth/lib/server";
+
+import { getSession } from "@saas/auth/lib/server";
 import { PricingTable } from "@saas/payments/components/PricingTable";
 import { getPurchases } from "@saas/payments/lib/server";
 import { AuthWrapper } from "@saas/shared/components/AuthWrapper";
@@ -25,26 +26,15 @@ export default async function ChoosePlanPage() {
 		return redirect("/auth/login");
 	}
 
-	let organizationId: string | undefined;
-	if (config.organizations.enable && config.organizations.enableBilling) {
-		const organization = (await getOrganizationList()).at(0);
-
-		if (!organization) {
-			redirect("/app/new-organization");
-		}
-
-		organizationId = organization.id;
-	}
-
-	const purchases = await getPurchases(organizationId);
+	const purchases = await getPurchases();
 	// const { activePlan } = createPurchasesHelper(purchases);
 
 	// if (activePlan) {
 	// 	return redirect("/app");
 	// }
 
-	return (
-		<AuthWrapper contentClass="max-w-5xl">
+		return (
+		<>
 			<div className="mb-4 text-center">
 				<h1 className="text-center font-bold text-2xl lg:text-3xl">
 					{t("choosePlan.title")}
@@ -56,15 +46,9 @@ export default async function ChoosePlanPage() {
 
 			<div>
 				<PricingTable
-					{...(organizationId
-						? {
-								organizationId,
-							}
-						: {
-								userId: session.user.id,
-							})}
+					userId={session.user.id}
 				/>
 			</div>
-		</AuthWrapper>
+		</>
 	);
 }
