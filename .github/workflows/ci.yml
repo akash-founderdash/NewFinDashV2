@@ -20,7 +20,9 @@ jobs:
           node-version: '20'
 
       - name: Install pnpm
-        run: npm install -g pnpm@9.3.0
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.3.0
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
