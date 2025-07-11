@@ -1,5 +1,4 @@
 import { config } from "@repo/config";
-import { createPurchasesHelper } from "@repo/payments/lib/helper";
 import { getOrganizationList, getSession } from "@saas/auth/lib/server";
 import { PricingTable } from "@saas/payments/components/PricingTable";
 import { getPurchases } from "@saas/payments/lib/server";
@@ -38,11 +37,11 @@ export default async function ChoosePlanPage() {
 	}
 
 	const purchases = await getPurchases(organizationId);
-	const { activePlan } = createPurchasesHelper(purchases);
+	// const { activePlan } = createPurchasesHelper(purchases);
 
-	if (activePlan) {
-		return redirect("/app");
-	}
+	// if (activePlan) {
+	// 	return redirect("/app");
+	// }
 
 	return (
 		<AuthWrapper contentClass="max-w-5xl">

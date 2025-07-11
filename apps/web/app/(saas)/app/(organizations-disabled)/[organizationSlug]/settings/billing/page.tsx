@@ -1,7 +1,4 @@
-import { createPurchasesHelper } from "@repo/payments/lib/helper";
 import { getActiveOrganization } from "@saas/auth/lib/server";
-import { ActivePlan } from "@saas/payments/components/ActivePlan";
-import { ChangePlan } from "@saas/payments/components/ChangePlan";
 import { purchasesQueryKey } from "@saas/payments/lib/api";
 import { getPurchases } from "@saas/payments/lib/server";
 import { SettingsList } from "@saas/shared/components/SettingsList";
@@ -37,15 +34,15 @@ export default async function BillingSettingsPage({
 		queryFn: () => purchases,
 	});
 
-	const { activePlan } = createPurchasesHelper(purchases);
+	// const { activePlan } = createPurchasesHelper(purchases);
 
 	return (
 		<SettingsList>
-			{activePlan && <ActivePlan organizationId={organization.id} />}
-			<ChangePlan
+			{/* {activePlan && <ActivePlan organizationId={organization.id} />} */}
+			{/* <ChangePlan
 				organizationId={organization.id}
 				activePlanId={activePlan?.id}
-			/>
+			/> */}
 		</SettingsList>
 	);
 }

@@ -1,5 +1,5 @@
 import { type Config, config } from "@repo/config";
-import type { Purchase } from "@repo/database";
+import type { Purchase } from "@repo/database/prisma/zod";
 
 const plans = config.payments.plans as Config["payments"]["plans"];
 
