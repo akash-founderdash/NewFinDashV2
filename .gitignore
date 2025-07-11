@@ -49,4 +49,7 @@ dist/
 .cursor
 
 /Documents
-.vercel
+
+# Ignore all .vercel files except project.json
+.vercel/*
+!.vercel/project.json
