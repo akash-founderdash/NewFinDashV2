@@ -75,7 +75,7 @@ export function AiChat({ organizationId }: { organizationId?: string }) {
 	const sortedChats = useMemo(() => {
 		return (
 			chats?.sort(
-				(a, b) =>
+				(a: any, b: any) =>
 					new Date(b.createdAt).getTime() -
 					new Date(a.createdAt).getTime(),
 			) ?? []
