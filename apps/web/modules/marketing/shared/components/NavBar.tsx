@@ -185,14 +185,14 @@ export function NavBar() {
 								   <div>
 									   <h3 className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3">Your Stats</h3>
 									   <div className="bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 rounded-lg p-4 space-y-3">
-										   <div className="flex items-center justify-between">
+										   {/* <div className="flex items-center justify-between">
 											   <span className="text-sm text-gray-600 dark:text-gray-300">Calculations Made</span>
 											   <span className="text-sm font-bold text-purple-600 dark:text-purple-400">23</span>
 										   </div>
 										   <div className="flex items-center justify-between">
 											   <span className="text-sm text-gray-600 dark:text-gray-300">Money Saved</span>
 											   <span className="text-sm font-bold text-green-600 dark:text-green-400">$2,450</span>
-										   </div>
+										   </div> */}
 										   <div className="flex items-center justify-between">
 											   <span className="text-sm text-gray-600 dark:text-gray-300">Member Since</span>
 											   <span className="text-sm font-bold text-blue-600 dark:text-blue-400">Jan 2024</span>
