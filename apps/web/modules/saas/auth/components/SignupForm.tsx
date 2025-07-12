@@ -8,20 +8,20 @@ import { useFormErrors } from "@shared/hooks/form-errors";
 import { Alert, AlertDescription, AlertTitle } from "@ui/components/alert";
 import { Button } from "@ui/components/button";
 import {
-    Form,
-    FormControl,
-    FormField,
-    FormItem,
-    FormLabel,
-    FormMessage,
+	Form,
+	FormControl,
+	FormField,
+	FormItem,
+	FormLabel,
+	FormMessage,
 } from "@ui/components/form";
 import { Input } from "@ui/components/input";
 import {
-    AlertTriangleIcon,
-    ArrowRightIcon,
-    EyeIcon,
-    EyeOffIcon,
-    MailboxIcon,
+	AlertTriangleIcon,
+	ArrowRightIcon,
+	EyeIcon,
+	EyeOffIcon,
+	MailboxIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
@@ -33,8 +33,8 @@ import { withQuery } from "ufo";
 import { z } from "zod";
 import { supabase } from "../../../../lib/supabase";
 import {
-    type OAuthProvider,
-    oAuthProviders,
+	type OAuthProvider,
+	oAuthProviders,
 } from "../constants/oauth-providers";
 import { SocialSigninButton } from "./SocialSigninButton";
 
@@ -81,11 +81,18 @@ export function SignupForm({ prefillEmail }: { prefillEmail?: string }) {
 		name,
 	}) => {
 		try {
+			// Get the base URL for email redirect
+			const baseUrl = typeof window !== 'undefined' 
+				? window.location.origin 
+				: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+			
+			const fullRedirectUrl = `${baseUrl}${redirectPath}`;
+
 			const { data, error } = await supabase.auth.signUp({
 				email,
 				password,
 				options: {
-					emailRedirectTo: redirectPath,
+					emailRedirectTo: fullRedirectUrl,
 					data: {
 						name, // This will be stored in user metadata
 					},

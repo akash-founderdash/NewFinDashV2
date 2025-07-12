@@ -7,27 +7,27 @@ import { useSession } from "@saas/auth/hooks/use-session";
 import { UserAvatar } from "@shared/components/UserAvatar";
 import { clearCache } from "@shared/lib/cache";
 import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuLabel,
-    DropdownMenuPortal,
-    DropdownMenuRadioGroup,
-    DropdownMenuRadioItem,
-    DropdownMenuSeparator,
-    DropdownMenuSubContent,
-    DropdownMenuSubTrigger,
-    DropdownMenuTrigger,
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuItem,
+	DropdownMenuLabel,
+	DropdownMenuPortal,
+	DropdownMenuRadioGroup,
+	DropdownMenuRadioItem,
+	DropdownMenuSeparator,
+	DropdownMenuSubContent,
+	DropdownMenuSubTrigger,
+	DropdownMenuTrigger,
 } from "@ui/components/dropdown-menu";
 import {
-    BookIcon,
-    HardDriveIcon,
-    HomeIcon,
-    LogOutIcon,
-    MoonIcon,
-    MoreVerticalIcon,
-    SettingsIcon,
-    SunIcon,
+	BookIcon,
+	HardDriveIcon,
+	HomeIcon,
+	LogOutIcon,
+	MoonIcon,
+	MoreVerticalIcon,
+	SettingsIcon,
+	SunIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
@@ -130,7 +130,7 @@ export function UserMenu({ showUserName }: { showUserName?: boolean }) {
 								<div className="opacity-70">Calculations</div>
 							</div>
 							<div className="text-center">
-								<div className="font-semibold text-green-600 dark:text-green-400">$3.2k</div>
+								<div className="font-semibold text-green-600 dark:text-green-400">₹3.2k</div>
 								<div className="opacity-70">Saved</div>
 							</div>
 						</div>

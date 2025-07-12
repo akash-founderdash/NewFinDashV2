@@ -10,20 +10,20 @@ import { useQueryClient } from "@tanstack/react-query";
 import { Alert, AlertDescription, AlertTitle } from "@ui/components/alert";
 import { Button } from "@ui/components/button";
 import {
-    Form,
-    FormControl,
-    FormField,
-    FormItem,
-    FormLabel,
+	Form,
+	FormControl,
+	FormField,
+	FormItem,
+	FormLabel,
 } from "@ui/components/form";
 import { Input } from "@ui/components/input";
 import {
-    AlertTriangleIcon,
-    ArrowRightIcon,
-    EyeIcon,
-    EyeOffIcon,
-    KeyIcon,
-    MailboxIcon,
+	AlertTriangleIcon,
+	ArrowRightIcon,
+	EyeIcon,
+	EyeOffIcon,
+	KeyIcon,
+	MailboxIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
@@ -35,8 +35,8 @@ import { withQuery } from "ufo";
 import { z } from "zod";
 import { supabase } from "../../../../lib/supabase";
 import {
-    type OAuthProvider,
-    oAuthProviders,
+	type OAuthProvider,
+	oAuthProviders,
 } from "../constants/oauth-providers";
 import { useSession } from "../hooks/use-session";
 import { LoginModeSwitch } from "./LoginModeSwitch";
@@ -106,10 +106,17 @@ export function LoginForm() {
 
 				router.replace(redirectPath);
 			} else {
+				// Get the base URL for email redirect
+				const baseUrl = typeof window !== 'undefined' 
+					? window.location.origin 
+					: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+				
+				const fullRedirectUrl = `${baseUrl}${redirectPath}`;
+
 				const { error } = await supabase.auth.signInWithOtp({
 					email: values.email,
 					options: {
-						emailRedirectTo: redirectPath,
+						emailRedirectTo: fullRedirectUrl,
 					},
 				});
 
