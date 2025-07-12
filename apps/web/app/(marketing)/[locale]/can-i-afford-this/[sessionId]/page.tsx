@@ -2,15 +2,15 @@
 
 import { Card, CardContent } from "@ui/components/card";
 import {
-    AlertCircle,
-    ArrowLeft,
-    Calculator,
-    CheckCircle,
-    DollarSign,
-    PiggyBank,
-    Share2,
-    Sparkles,
-    TrendingUp,
+	AlertCircle,
+	ArrowLeft,
+	Calculator,
+	CheckCircle,
+	DollarSign,
+	PiggyBank,
+	Share2,
+	Sparkles,
+	TrendingUp,
 } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -198,25 +198,25 @@ export default function AffordSessionPage() {
 						</h1>
 					</div>
 
-					<div className="grid lg:grid-cols-3 gap-8">
+					<div className="grid lg:grid-cols-3 gap-6 lg:gap-8">
 						{/* Financial Overview */}
 						<div className="lg:col-span-2 space-y-6 animate-slide-up animation-delay-400">
 							<Card className="bg-white/80 dark:bg-white/10 backdrop-blur-xl border-white/20 shadow-2xl">
-								<CardContent className="p-8">
-									<h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
-										<Sparkles className="w-6 h-6 text-purple-500" />
+								<CardContent className="p-4 sm:p-6 lg:p-8">
+									<h3 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-4 sm:mb-6 flex items-center gap-2">
+										<Sparkles className="w-5 h-5 sm:w-6 sm:h-6 text-purple-500" />
 										Financial Overview
 									</h3>
 
-									<div className="grid grid-cols-2 gap-6">
-										<div className="bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-emerald-900/20 dark:to-teal-900/20 p-6 rounded-2xl">
-											<div className="flex items-center gap-3 mb-2">
-												<TrendingUp className="w-5 h-5 text-emerald-600" />
-												<span className="text-sm font-medium text-emerald-700 dark:text-emerald-300">
+									<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+										<div className="bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-emerald-900/20 dark:to-teal-900/20 p-4 sm:p-6 rounded-2xl">
+											<div className="flex items-center gap-2 sm:gap-3 mb-2">
+												<TrendingUp className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-600" />
+												<span className="text-xs sm:text-sm font-medium text-emerald-700 dark:text-emerald-300">
 													Monthly Income
 												</span>
 											</div>
-											<p className="text-2xl font-bold text-emerald-900 dark:text-emerald-100">
+											<p className="text-lg sm:text-2xl font-bold text-emerald-900 dark:text-emerald-100">
 												{formatCurrency(session.income)}
 											</p>
 											<p className="text-xs text-emerald-600 dark:text-emerald-400 mt-1">
@@ -224,14 +224,14 @@ export default function AffordSessionPage() {
 											</p>
 										</div>
 
-										<div className="bg-gradient-to-r from-red-50 to-pink-50 dark:from-red-900/20 dark:to-pink-900/20 p-6 rounded-2xl">
-											<div className="flex items-center gap-3 mb-2">
-												<DollarSign className="w-5 h-5 text-red-600" />
-												<span className="text-sm font-medium text-red-700 dark:text-red-300">
+										<div className="bg-gradient-to-r from-red-50 to-pink-50 dark:from-red-900/20 dark:to-pink-900/20 p-4 sm:p-6 rounded-2xl">
+											<div className="flex items-center gap-2 sm:gap-3 mb-2">
+												<DollarSign className="w-4 h-4 sm:w-5 sm:h-5 text-red-600" />
+												<span className="text-xs sm:text-sm font-medium text-red-700 dark:text-red-300">
 													Monthly Expenses
 												</span>
 											</div>
-											<p className="text-2xl font-bold text-red-900 dark:text-red-100">
+											<p className="text-lg sm:text-2xl font-bold text-red-900 dark:text-red-100">
 												{formatCurrency(
 													session.expenses,
 												)}
@@ -245,14 +245,14 @@ export default function AffordSessionPage() {
 											</p>
 										</div>
 
-										<div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 p-6 rounded-2xl">
-											<div className="flex items-center gap-3 mb-2">
-												<PiggyBank className="w-5 h-5 text-blue-600" />
-												<span className="text-sm font-medium text-blue-700 dark:text-blue-300">
+										<div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 p-4 sm:p-6 rounded-2xl">
+											<div className="flex items-center gap-2 sm:gap-3 mb-2">
+												<PiggyBank className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600" />
+												<span className="text-xs sm:text-sm font-medium text-blue-700 dark:text-blue-300">
 													Current Savings
 												</span>
 											</div>
-											<p className="text-2xl font-bold text-blue-900 dark:text-blue-100">
+											<p className="text-lg sm:text-2xl font-bold text-blue-900 dark:text-blue-100">
 												{formatCurrency(
 													session.savings,
 												)}
@@ -266,14 +266,14 @@ export default function AffordSessionPage() {
 											</p>
 										</div>
 
-										<div className="bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 p-6 rounded-2xl">
-											<div className="flex items-center gap-3 mb-2">
-												<Sparkles className="w-5 h-5 text-purple-600" />
-												<span className="text-sm font-medium text-purple-700 dark:text-purple-300">
+										<div className="bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 p-4 sm:p-6 rounded-2xl">
+											<div className="flex items-center gap-2 sm:gap-3 mb-2">
+												<Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-purple-600" />
+												<span className="text-xs sm:text-sm font-medium text-purple-700 dark:text-purple-300">
 													Purchase Amount
 												</span>
 											</div>
-											<p className="text-2xl font-bold text-purple-900 dark:text-purple-100">
+											<p className="text-lg sm:text-2xl font-bold text-purple-900 dark:text-purple-100">
 												{formatCurrency(
 													session.purchase,
 												)}
@@ -292,20 +292,22 @@ export default function AffordSessionPage() {
 
 							{/* Share Section */}
 							<Card className="bg-white/80 dark:bg-white/10 backdrop-blur-xl border-white/20 shadow-2xl">
-								<CardContent className="p-8">
-									<h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-										<Share2 className="w-5 h-5 text-blue-500" />
+								<CardContent className="p-4 sm:p-8">
+									<h3 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+										<Share2 className="w-4 h-4 sm:w-5 sm:h-5 text-blue-500" />
 										Share This Result
 									</h3>
-									<div className="flex items-center gap-4">
-										<div className="flex-1 bg-gray-100 dark:bg-gray-800 rounded-xl p-4 font-mono text-sm break-all">
-											{typeof window !== "undefined" &&
-												window.location.href}
+									<div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
+										<div className="flex-1 bg-gray-100 dark:bg-gray-800 rounded-xl p-3 sm:p-4 font-mono text-xs sm:text-sm break-all overflow-hidden">
+											<span className="line-clamp-2 sm:line-clamp-1">
+												{typeof window !== "undefined" &&
+													window.location.href}
+											</span>
 										</div>
 										<button
 											type="button"
 											onClick={copyToClipboard}
-											className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white px-6 py-3 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105"
+											className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white px-4 sm:px-6 py-2 sm:py-3 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 text-sm sm:text-base whitespace-nowrap"
 										>
 											Copy
 										</button>
@@ -320,13 +322,13 @@ export default function AffordSessionPage() {
 								className={`bg-gradient-to-br ${getResultGradient()} text-white shadow-2xl border-0 overflow-hidden relative`}
 							>
 								<div className="absolute inset-0 bg-black/10" />
-								<CardContent className="p-8 relative z-10">
+								<CardContent className="p-6 sm:p-8 relative z-10">
 									<div className="text-center">
-										<div className="mb-6">
+										<div className="mb-4 sm:mb-6">
 											{getResultIcon()}
 										</div>
 
-										<h2 className="text-3xl font-bold mb-6">
+										<h2 className="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6">
 											{session.result === "yes" &&
 												"🎉 Affordable!"}
 											{session.result === "savings" &&
@@ -335,15 +337,15 @@ export default function AffordSessionPage() {
 												"❌ Not Yet"}
 										</h2>
 
-										<p className="text-lg leading-relaxed opacity-90 mb-8">
+										<p className="text-base sm:text-lg leading-relaxed opacity-90 mb-6 sm:mb-8 px-2 sm:px-0">
 											{session.note}
 										</p>
 
 										<Link
 											href="/can-i-afford-this"
-											className="inline-flex items-center gap-2 bg-white/20 hover:bg-white/30 backdrop-blur-sm px-6 py-3 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105"
+											className="inline-flex items-center gap-2 bg-white/20 hover:bg-white/30 backdrop-blur-sm px-4 sm:px-6 py-2 sm:py-3 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 text-sm sm:text-base"
 										>
-											<Calculator className="w-5 h-5" />
+											<Calculator className="w-4 h-4 sm:w-5 sm:h-5" />
 											Calculate Another
 										</Link>
 									</div>

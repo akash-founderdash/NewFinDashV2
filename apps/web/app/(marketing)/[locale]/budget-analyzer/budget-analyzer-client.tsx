@@ -499,23 +499,35 @@ export default function BudgetAnalyzerPageClient() {
 				<div className="max-w-7xl mx-auto">
 					{/* Hero Section */}
 					<div className="text-center mb-8 md:mb-12 animate-slide-up animation-delay-200">
-						<div className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-100 to-pink-100 dark:from-purple-900 dark:to-pink-900 px-4 md:px-6 py-2 md:py-3 rounded-full mb-4 md:mb-6">
-							<Sparkles className="w-4 md:w-5 h-4 md:h-5 text-purple-600 dark:text-purple-400" />
-							<span className="text-xs md:text-sm font-medium text-purple-700 dark:text-purple-300">
-								Monthly Budget Analyzer
-							</span>
+						<div className="flex items-center justify-center gap-3 mb-4">
+							<div className="relative">
+								<PieChart className="w-12 h-12 lg:w-16 lg:h-16 text-purple-600 dark:text-purple-400" />
+								<TrendingUp className="w-6 h-6 lg:w-8 lg:h-8 text-violet-500 absolute -top-1 -right-1 animate-pulse" />
+							</div>
 						</div>
-
-						<h1 className="text-3xl md:text-4xl lg:text-6xl font-extrabold mb-3 md:mb-4">
-							<span className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-								Track Your Money
-							</span>
-						</h1>
-
-						<p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto px-4">
-							Get insights into your spending patterns and take
-							control of your financial health
-						</p>
+						
+						<div className="space-y-4">
+							<h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight">
+								<span className="bg-gradient-to-r from-purple-600 via-violet-600 to-indigo-600 bg-clip-text text-transparent">
+									Budget Analyzer
+								</span>
+							</h1>
+							
+							<p className="text-lg md:text-xl lg:text-2xl text-gray-600 dark:text-gray-300 max-w-4xl mx-auto leading-relaxed">
+								Analyze your budget, track expenses, and get personalized financial insights. Take control of your finances with our comprehensive budget management tool.
+							</p>
+							
+							<div className="flex flex-wrap items-center justify-center gap-4 pt-4">
+								<div className="flex items-center gap-2 px-4 py-2 bg-purple-100 dark:bg-purple-900/30 rounded-full text-sm font-medium text-purple-700 dark:text-purple-300">
+									<Target className="w-4 h-4" />
+									<span>Smart Insights</span>
+								</div>
+								<div className="flex items-center gap-2 px-4 py-2 bg-violet-100 dark:bg-violet-900/30 rounded-full text-sm font-medium text-violet-700 dark:text-violet-300">
+									<PieChart className="w-4 h-4" />
+									<span>Detailed Analysis</span>
+								</div>
+							</div>
+						</div>
 					</div>
 
 					{/* Financial Health Overview */}
@@ -1193,7 +1205,7 @@ export default function BudgetAnalyzerPageClient() {
 											</CardTitle>
 										</CardHeader>
 										<CardContent>
-											<div className="space-y-4">
+											<div className="space-y-3">
 												{budgetSummary?.expenses
 													.slice(0, 5)
 													.map((expense) => {
@@ -1205,62 +1217,63 @@ export default function BudgetAnalyzerPageClient() {
 														return (
 															<div
 																key={expense.id}
-																className="flex items-center justify-between p-4 bg-white/50 dark:bg-white/5 rounded-xl hover:bg-white/70 dark:hover:bg-white/10 transition-colors"
+																className="p-3 sm:p-4 bg-white/50 dark:bg-white/5 rounded-xl hover:bg-white/70 dark:hover:bg-white/10 transition-colors"
 															>
-																<div className="flex items-center gap-3">
-																	<div
-																		className="w-10 h-10 rounded-lg flex items-center justify-center text-white"
-																		style={{
-																			backgroundColor:
-																				expense
-																					.category
-																					?.color,
-																		}}
-																	>
-																		<IconComponent className="w-5 h-5" />
-																	</div>
-																	<div>
-																		<p className="font-medium text-gray-900 dark:text-white">
-																			{expense.description ||
-																				expense
-																					.category
-																					?.name}
-																		</p>
-																		<div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
-																			<span>
+																<div className="flex items-center justify-between">
+																	<div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+																		<div
+																			className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center text-white flex-shrink-0"
+																			style={{
+																				backgroundColor:
+																					expense
+																						.category
+																						?.color,
+																			}}
+																		>
+																			<IconComponent className="w-4 h-4 sm:w-5 sm:h-5" />
+																		</div>
+																		<div className="min-w-0 flex-1">
+																			<p className="font-medium text-gray-900 dark:text-white text-sm sm:text-base truncate">
+																				{expense.description ||
+																					expense
+																						.category
+																						?.name}
+																			</p>
+																			<p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 truncate">
 																				{
 																					expense
 																						.category
 																						?.name
 																				}
-																			</span>
-																			<span>
-																				•
-																			</span>
-																			<span>
-																				{new Date(
-																					expense.date,
-																				).toLocaleDateString(
-																					"en-IN",
-																					{
-																						day: "numeric",
-																						month: "short",
-																						hour: "2-digit",
-																						minute: "2-digit",
-																					},
-																				)}
-																			</span>
+																			</p>
 																		</div>
 																	</div>
+																	<span className="font-bold text-red-600 dark:text-red-400 text-sm sm:text-base flex-shrink-0 ml-2">
+																		₹
+																		{formatCurrency(
+																			Number(
+																				expense.amount,
+																			),
+																		)}
+																	</span>
 																</div>
-																<span className="font-bold text-red-600 dark:text-red-400">
-																	₹
-																	{formatCurrency(
-																		Number(
-																			expense.amount,
-																		),
-																	)}
-																</span>
+																{/* Timestamp row - separate on mobile */}
+																<div className="mt-2 text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1">
+																	<Calendar className="w-3 h-3" />
+																	<span>
+																		{new Date(
+																			expense.date,
+																		).toLocaleDateString(
+																			"en-IN",
+																			{
+																				day: "numeric",
+																				month: "short",
+																				hour: "2-digit",
+																				minute: "2-digit",
+																			},
+																		)}
+																	</span>
+																</div>
 															</div>
 														);
 													})}
@@ -2328,12 +2341,12 @@ export default function BudgetAnalyzerPageClient() {
 									</CardTitle>
 								</CardHeader>
 								<CardContent>
-									<div className="space-y-4">
+									<div className="space-y-3 sm:space-y-4">
 										{budgetSummary?.insights.map(
 											(insight) => (
 												<div
 													key={insight.id}
-													className={`p-6 rounded-xl border-l-4 ${
+													className={`p-4 sm:p-6 rounded-xl border-l-4 ${
 														insight.insight_type ===
 														"achievement"
 															? "bg-emerald-50 dark:bg-emerald-900/20 border-emerald-500"
@@ -2343,9 +2356,9 @@ export default function BudgetAnalyzerPageClient() {
 																: "bg-amber-50 dark:bg-amber-900/20 border-amber-500"
 													}`}
 												>
-													<div className="flex items-start gap-4">
+													<div className="flex items-start gap-3 sm:gap-4">
 														<div
-															className={`p-2 rounded-full ${
+															className={`p-1.5 sm:p-2 rounded-full flex-shrink-0 ${
 																insight.insight_type ===
 																"achievement"
 																	? "bg-emerald-500"
@@ -2357,40 +2370,35 @@ export default function BudgetAnalyzerPageClient() {
 														>
 															{insight.insight_type ===
 															"achievement" ? (
-																<CheckCircle className="w-5 h-5 text-white" />
+																<CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
 															) : (
-																<AlertCircle className="w-5 h-5 text-white" />
+																<AlertCircle className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
 															)}
 														</div>
-														<div className="flex-1">
-															<div className="flex items-center justify-between mb-2">
-																<h4 className="font-bold text-gray-900 dark:text-white">
-																	{
-																		insight.title
-																	}
-																</h4>
-																<div className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">
-																	<Clock className="w-3 h-3" />
-																	<span>
-																		{new Date(
-																			insight.created_at,
-																		).toLocaleDateString(
-																			"en-IN",
-																			{
-																				day: "numeric",
-																				month: "short",
-																				hour: "2-digit",
-																				minute: "2-digit",
-																			},
-																		)}
-																	</span>
-																</div>
-															</div>
-															<p className="text-gray-700 dark:text-gray-300">
-																{
-																	insight.description
-																}
+														<div className="flex-1 min-w-0">
+															<h4 className="font-bold text-gray-900 dark:text-white text-sm sm:text-base mb-2">
+																{insight.title}
+															</h4>
+															<p className="text-gray-700 dark:text-gray-300 text-sm sm:text-base mb-2">
+																{insight.description}
 															</p>
+															{/* Timestamp row - separate on mobile */}
+															<div className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">
+																<Clock className="w-3 h-3" />
+																<span>
+																	{new Date(
+																		insight.created_at,
+																	).toLocaleDateString(
+																		"en-IN",
+																		{
+																			day: "numeric",
+																			month: "short",
+																			hour: "2-digit",
+																			minute: "2-digit",
+																		},
+																	)}
+																</span>
+															</div>
 														</div>
 													</div>
 												</div>
