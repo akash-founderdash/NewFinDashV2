@@ -195,7 +195,7 @@ export function NavBar() {
 										   </div> */}
 										   <div className="flex items-center justify-between">
 											   <span className="text-sm text-gray-600 dark:text-gray-300">Member Since</span>
-											   <span className="text-sm font-bold text-blue-600 dark:text-blue-400">Jan 2024</span>
+											   <span className="text-sm font-bold text-blue-600 dark:text-blue-400"> {user?.created_at ? new Date(user.created_at).toLocaleString('default', { month: 'short', year: 'numeric' }) : '—'}</span>
 										   </div>
 									   </div>
 								   </div>
