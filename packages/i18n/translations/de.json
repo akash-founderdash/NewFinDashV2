@@ -877,8 +877,8 @@
 			"title": "Deine Geld-Dauer-Ergebnisse",
 			"infinite": "Dein Geld wird unbegrenzt reichen!",
 			"never": "Deine Ausgaben übersteigen dein Einkommen",
-			"duration": "Dein Geld wird {{years}} Jahre und {{months}} Monate reichen",
-			"endDate": "Geld ist aufgebraucht am {{date}}",
+			"duration": "Dein Geld wird {years} Jahre und {months} Monate reichen",
+			"endDate": "Geld ist aufgebraucht am {date}",
 			"years": "Jahre",
 			"months": "Monate",
 			"notApplicable": "Nicht zutreffend",
@@ -906,7 +906,7 @@
 			"breakdownMessages": {
 				"infinite": "Mit deinem aktuellen Einkommen, das die Ausgaben übersteigt, wird dein Geld unbegrenzt reichen",
 				"never": "Deine Ausgaben übersteigen dein Einkommen, daher wird dein Geld sofort aufgebraucht",
-				"finite": "Basierend auf deinen aktuellen Ersparnissen und Ausgaben wird dein Geld {{months}} Monate reichen"
+				"finite": "Basierend auf deinen aktuellen Ersparnissen und Ausgaben wird dein Geld {months} Monate reichen"
 			}
 		},
 		"sessions": {

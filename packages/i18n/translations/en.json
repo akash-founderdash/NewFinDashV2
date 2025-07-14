@@ -457,7 +457,7 @@
 		"contactSales": "Contact sales",
 		"description": "Choose the plan that works best for you.",
 		"getStarted": "Get started",
-		"month": "{count, plural, one {month} other {{count} months}}",
+		"month": "{count, plural, one {month} other {count} months}}",
 		"monthly": "Monthly",
 		"products": {
 			"basic": {
@@ -1170,8 +1170,8 @@
 			"title": "Your Money Duration Results",
 			"infinite": "Your money will last indefinitely!",
 			"never": "Your expenses exceed your income",
-			"duration": "Your money will last {{years}} years and {{months}} months",
-			"endDate": "Money runs out on {{date}}",
+			"duration": "Your money will last {years} years and {months} months",
+			"endDate": "Money runs out on {date}",
 			"years": "years",
 			"months": "months",
 			"notApplicable": "N/A",
@@ -1199,7 +1199,7 @@
 			"breakdownMessages": {
 				"infinite": "With your current income exceeding expenses, your money will last indefinitely",
 				"never": "Your expenses exceed your income, so your money will deplete immediately",
-				"finite": "Based on your current savings and expenses, your money will last {{months}} months"
+				"finite": "Based on your current savings and expenses, your money will last {months} months"
 			}
 		},
 		"sessions": {
