@@ -1,0 +1,51 @@
+# Vercel Deployment V2 Log - Wed, Oct  8, 2025  8:36:03 AM
+{"timestamp":"2025-10-08 08:36:03","level":"INFO","stage":"DEPLOY_V2","message":"Starting A→Z deployment process..."}
+{"timestamp":"2025-10-08 08:36:03","level":"INFO","stage":"DEPLOY_V2","message":"Project: FinDash App"}
+{"timestamp":"2025-10-08 08:36:03","level":"INFO","stage":"DEPLOY_V2","message":"Target: /e/WORK/FounderDash/NewFinDash"}
+{"timestamp":"2025-10-08 08:36:03","level":"INFO","stage":"DEPLOY_V2","message":"Team: akash-founderdash-team"}
+{"timestamp":"2025-10-08 08:36:03","level":"INFO","stage":"DEPLOY_V2","message":"Package Manager: pnpm"}
+{"timestamp":"2025-10-08 08:36:03","level":"STEP","stage":"DEPLOY_V2","message":"Validating prerequisites..."}
+{"timestamp":"2025-10-08 08:36:04","level":"INFO","stage":"DEPLOY_V2","message":"✅ Node.js version: v20.19.5"}
+{"timestamp":"2025-10-08 08:36:05","level":"INFO","stage":"DEPLOY_V2","message":"✅ Package manager: pnpm v9.3.0"}
+{"timestamp":"2025-10-08 08:36:06","level":"INFO","stage":"DEPLOY_V2","message":"✅ Vercel CLI: 48.2.0"}
+{"timestamp":"2025-10-08 08:36:06","level":"SUCCESS","stage":"DEPLOY_V2","message":"Prerequisites validation completed"}
+{"timestamp":"2025-10-08 08:36:07","level":"STEP","stage":"DEPLOY_V2","message":"Getting Vercel token..."}
+{"timestamp":"2025-10-08 08:36:07","level":"DEBUG","stage":"DEPLOY_V2","message":"Vercel token set (24 characters)"}
+{"timestamp":"2025-10-08 08:36:07","level":"SUCCESS","stage":"DEPLOY_V2","message":"Vercel token configured"}
+{"timestamp":"2025-10-08 08:36:07","level":"STEP","stage":"DEPLOY_V2","message":"Verifying team scope: akash-founderdash-team"}
+{"timestamp":"2025-10-08 08:36:09","level":"DEBUG","stage":"DEPLOY_V2","message":"Teams output: Vercel CLI 48.2.0
+Fetching teams
+Fetching user information
+
+id                         Team name                  
+akash-founderdash-team     Akash Singh's projects     "}
+{"timestamp":"2025-10-08 08:36:09","level":"SUCCESS","stage":"DEPLOY_V2","message":"Team scope verified: akash-founderdash-team"}
+{"timestamp":"2025-10-08 08:36:10","level":"STEP","stage":"DEPLOY_V2","message":"Preparing project structure..."}
+{"timestamp":"2025-10-08 08:36:10","level":"INFO","stage":"DEPLOY_V2","message":"Project directory: /e/WORK/FounderDash/NewFinDash"}
+{"timestamp":"2025-10-08 08:36:10","level":"INFO","stage":"DEPLOY_V2","message":"Detected monorepo structure with app at: apps/web"}
+{"timestamp":"2025-10-08 08:36:10","level":"INFO","stage":"DEPLOY_V2","message":"App directory: /e/WORK/FounderDash/NewFinDash/apps/web"}
+{"timestamp":"2025-10-08 08:36:10","level":"SUCCESS","stage":"DEPLOY_V2","message":"Next.js project detected"}
+{"timestamp":"2025-10-08 08:36:10","level":"SUCCESS","stage":"DEPLOY_V2","message":"Project structure prepared"}
+{"timestamp":"2025-10-08 08:36:10","level":"STEP","stage":"DEPLOY_V2","message":"Configuring vercel.json..."}
+{"timestamp":"2025-10-08 08:36:10","level":"INFO","stage":"DEPLOY_V2","message":"Backing up existing vercel.json..."}
+{"timestamp":"2025-10-08 08:36:10","level":"INFO","stage":"DEPLOY_V2","message":"Creating monorepo vercel.json configuration..."}
+{"timestamp":"2025-10-08 08:36:10","level":"SUCCESS","stage":"DEPLOY_V2","message":"vercel.json configured"}
+{"timestamp":"2025-10-08 08:36:10","level":"DEBUG","stage":"DEPLOY_V2","message":"Configuration saved to: /e/WORK/FounderDash/NewFinDash/vercel.json"}
+{"timestamp":"2025-10-08 08:36:10","level":"STEP","stage":"DEPLOY_V2","message":"Setting up Vercel project linking..."}
+{"timestamp":"2025-10-08 08:36:10","level":"INFO","stage":"DEPLOY_V2","message":"Project already linked. Backing up existing configuration..."}
+{"timestamp":"2025-10-08 08:36:10","level":"INFO","stage":"DEPLOY_V2","message":"Linking project to Vercel..."}
+{"timestamp":"2025-10-08 08:36:15","level":"SUCCESS","stage":"DEPLOY_V2","message":"Project linked successfully"}
+{"timestamp":"2025-10-08 08:36:15","level":"INFO","stage":"DEPLOY_V2","message":"Project configuration created: .vercel/project.json"}
+{"timestamp":"2025-10-08 08:36:15","level":"DEBUG","stage":"DEPLOY_V2","message":"Project ID: prj_AGDar3Rlp0OBfP9o1Fuo7C8e2dQK"}
+{"timestamp":"2025-10-08 08:36:15","level":"SUCCESS","stage":"DEPLOY_V2","message":"Vercel project linking completed"}
+{"timestamp":"2025-10-08 08:36:15","level":"STEP","stage":"DEPLOY_V2","message":"Setting up environment variables..."}
+{"timestamp":"2025-10-08 08:36:15","level":"INFO","stage":"DEPLOY_V2","message":"No .env.local file found - skipping environment variable setup"}
+{"timestamp":"2025-10-08 08:36:15","level":"SUCCESS","stage":"DEPLOY_V2","message":"Environment variables guidance provided"}
+{"timestamp":"2025-10-08 08:36:15","level":"STEP","stage":"DEPLOY_V2","message":"Verifying local build..."}
+{"timestamp":"2025-10-08 08:39:00","level":"INFO","stage":"DEPLOY_V2","message":"Deployment command: vercel --scope akash-founderdash-team --prod --yes --name newfindash"}
+{"timestamp":"2025-10-08 08:39:00","level":"INFO","stage":"DEPLOY_V2","message":"Working directory: /e/WORK/FounderDash/NewFinDash"}
+{"timestamp":"2025-10-08 08:39:00","level":"INFO","stage":"DEPLOY_V2","message":"Executing: Vercel deployment"}
+{"timestamp":"2025-10-08 08:40:00","level":"WARN","stage":"DEPLOY_V2","message":"Vercel deployment failed, retrying in 10s (attempt 1/3)"}
+{"timestamp":"2025-10-08 08:41:07","level":"WARN","stage":"DEPLOY_V2","message":"Vercel deployment failed, retrying in 20s (attempt 2/3)"}
+{"timestamp":"2025-10-08 08:42:26","level":"ERROR","stage":"DEPLOY_V2","message":"Vercel deployment failed after 3 attempts"}
+{"timestamp":"2025-10-08 08:42:26","level":"ERROR","stage":"DEPLOY_V2","message":"Deployment failed"}

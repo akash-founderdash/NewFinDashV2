@@ -1,0 +1,7 @@
+{"timestamp":"2025-10-08 08:36:15","level":"INFO","stage":"DEPLOY_V2","message":"Installing dependencies..."}
+{"timestamp":"2025-10-08 08:36:23","level":"SUCCESS","stage":"DEPLOY_V2","message":"Dependencies installed"}
+{"timestamp":"2025-10-08 08:36:23","level":"INFO","stage":"DEPLOY_V2","message":"Building project..."}
+{"timestamp":"2025-10-08 08:38:49","level":"SUCCESS","stage":"DEPLOY_V2","message":"Local build verification completed"}
+{"timestamp":"2025-10-08 08:38:49","level":"INFO","stage":"DEPLOY_V2","message":"Testing if app starts correctly..."}
+{"timestamp":"2025-10-08 08:39:00","level":"SUCCESS","stage":"DEPLOY_V2","message":"App starts successfully"}
+{"timestamp":"2025-10-08 08:39:00","level":"STEP","stage":"DEPLOY_V2","message":"Deploying to Vercel..."}

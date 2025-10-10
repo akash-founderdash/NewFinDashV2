@@ -1,15 +1,1 @@
-{
-  "projectId": "prj_oKs8g302Ag88vGSuVBO4nJmC9Aqp",
-  "orgId": "team_hLQaIsAOFOcbRE3Z6DX0uHnh",
-  "settings": {
-    "createdAt": 1752232120709,
-    "framework": "nextjs",
-    "devCommand": null,
-    "installCommand": "corepack enable && corepack prepare pnpm@9.3.0 --activate && pnpm install",
-    "buildCommand": "pnpm run build",
-    "outputDirectory": null,
-    "rootDirectory": "apps/web",
-    "directoryListing": false,
-    "nodeVersion": "22.x"
-  }
-}
+{"projectId":"prj_AGDar3Rlp0OBfP9o1Fuo7C8e2dQK","orgId":"team_eTcqwkXDEf3LoreDCO64vvVo","projectName":"newfindash"}
